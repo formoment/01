@@ -14,6 +14,13 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1621127400052416');
 fbq('track', 'PageView');
+
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('a.cta, a[href*="lin.ee"], a[href*="line.me"]');
+  if (btn && typeof fbq === 'function') {
+    fbq('track', 'Purchase');
+  }
+});
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1621127400052416&ev=PageView&noscript=1"
